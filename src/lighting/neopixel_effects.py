@@ -16,6 +16,10 @@ class NeoPixelEffects:
     def stop(self):
         self.__carry_on = False
 
+    @property
+    def running(self) -> bool:
+        return self.__carry_on
+
     async def rainbow_cycle(
         self,
         strand: PixelBuf,
@@ -33,6 +37,7 @@ class NeoPixelEffects:
             wait: The delay between color updates (in seconds).
             reverse: Whether to reverse the direction of the rainbow effect.
         """
+        self.__carry_on = True
         while self.__carry_on:
             for j in range(255):
                 for offset, index in enumerate(pixels):
@@ -67,6 +72,7 @@ class NeoPixelEffects:
         """
         pixel_slice = slice(pixels.start, pixels.stop, pixels.step)
         pos = 0
+        self.__carry_on = True
         while self.__carry_on:
             strand[pixels[pos]] = color
             strand[pixel_slice] = [

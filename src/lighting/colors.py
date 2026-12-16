@@ -1,4 +1,6 @@
 """Commonly defined colors"""
+from typing import TypeAlias
+
 BLACK = (0, 0, 0)
 WHITE = (255, 255, 255)
 RED = (255, 0, 0)
@@ -16,3 +18,7 @@ MAGENTA = (255, 0, 255)
 
 # Rainbow colors in order of the spectrum (Red, Orange, Yellow, Green, Blue, Indigo, Violet)
 ROYGBIV = [RED, ORANGE, YELLOW, GREEN, BLUE, INDIGO, VIOLET]
+
+# Defines what colors things like Pixelbuf takes
+# Note this is _effectively_ the same as the Adafruit `ColorUnion`
+PixelColor: TypeAlias = int | tuple[int, int, int] | tuple[int, int, int, int]
