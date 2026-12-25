@@ -50,11 +50,28 @@ class Clock:
         minute = current_time.tm_min
         group = self._group
 
-        # Draw hour hand if needed
-        if hour != self._last_hour:
-            self._last_hour = hour
+         # Only update once per minute
+        if minute != self._last_minute:
+            self._last_minute = minute
+            if self._minute_hand is not None:
+                group.remove(self._minute_hand)
+                self._minute_hand = None
+
+            minute_angle = minute * 6
+            minute_x = int(self._ml * math.cos(math.radians(minute_angle - 90)))
+            minute_y = int(self._ml * math.sin(math.radians(minute_angle - 90)))
+            self._minute_hand = Line(
+                self._center,
+                self._center,
+                self._center + minute_x,
+                self._center + minute_y,
+                color=self._color,
+            )
+            group.append(self._minute_hand)
+
+            # and draw the hour hand
             if self._hour_hand is not None:
-                self._group.remove(self._hour_hand)
+                group.remove(self._hour_hand)
                 self._hour_hand = None
 
             hour_angle = (hour % 12 + minute / 60) * 30
@@ -69,23 +86,3 @@ class Clock:
             )
             group.append(self._hour_hand)
 
-
-        # Draw minute hand if needed
-        if minute != self._last_minute:
-            self._last_minute = minute
-            if self._minute_hand is not None:
-                group.remove(self._minute_hand)
-                self._minute_hand = None
-
-
-            minute_angle = minute * 6
-            minute_x = int(self._ml * math.cos(math.radians(minute_angle - 90)))
-            minute_y = int(self._ml * math.sin(math.radians(minute_angle - 90)))
-            self._minute_hand = Line(
-                self._center,
-                self._center,
-                self._center + minute_x,
-                self._center + minute_y,
-                color=self._color,
-            )
-            group.append(self._minute_hand)

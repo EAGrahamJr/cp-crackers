@@ -161,13 +161,13 @@ class MiniAssistant:
             states = [state for state in states if state.entity_id.startswith(domain + ".")]
         return states
 
-    def state(self, domain: str | Entity, entity_id: str | None = None) -> EntityState:
-        if isinstance(domain, Entity):
-            entity_id = domain.entity_id
-        elif entity_id is None:
-            entity_id = domain
-        elif "." not in entity_id:
-            entity_id = f"{domain}.{entity_id}"
+    def state(self, entity: Entity | str) -> EntityState:
+        if isinstance(entity, Entity):
+            entity_id = entity.entity_id
+        else:
+            entity_id = entity
+        if "." not in entity_id:
+            raise ValueError(f"Invalid entity: {entity_id}")
         return self._parse_state(self._request("GET", f"states/{entity_id}"))
 
     def _parse_state(self, data: dict[str, Any]) -> EntityState:
